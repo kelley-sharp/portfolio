@@ -21,7 +21,7 @@ html{scroll-padding-top:52px}
 .bar>div{max-width:840px;margin:auto;display:flex;align-items:center;gap:0 clamp(16px,2vw,20px)}
 .bar a{flex:none;padding:14px 0 16px;background:no-repeat 0 35px/100% 3px;font-size:15px;line-height:22px;font-weight:600;text-decoration:none;color:light-dark(#000,#fff)}
 .bar.pointing a:hover,.bar a:active,.bar:not(.pointing:has(a:not(.me):hover),:has(a:not(.me):active)) a[aria-current]{background-image:var(--g,linear-gradient(var(--u),var(--u)))}
-.bar [href="#billing"]{--u:#dcc4ab}.bar [href="#mixhers"]{--u:#f98ae5}.bar [href="#sandbox"]{--u:#5a9374}.bar [href="#onboarding"]{--g:linear-gradient(90deg,#1d7698,#52bd8f 25%,#ffe39a 50%,#ffb800 75%,#ff5432)}.bar [href="#performance"]{--u:#93d8b5}.bar [href="#water"]{--u:light-dark(#0b50e0,#5b8cff)}.bar [href="#tunelark"]{--u:#8abfe6}.bar [href="#contact"]{--u:light-dark(#1b151c,#fff)}.bar .me{--u:transparent}
+.bar [href="#charts"]{--u:#dcc4ab}.bar [href="#storefront"]{--u:#f98ae5}.bar [href="#sandbox"]{--u:#5a9374}.bar [href="#analytics"]{--g:linear-gradient(90deg,#1d7698,#52bd8f 25%,#ffe39a 50%,#ffb800 75%,#ff5432)}.bar [href="#performance"]{--u:#93d8b5}.bar [href="#maps"]{--u:light-dark(#0b50e0,#5b8cff)}.bar [href="#classroom"]{--u:#8abfe6}.bar [href="#contact"]{--u:light-dark(#1b151c,#fff)}.bar .me{--u:transparent}
 .bar .me{margin-right:auto;font-family:"Familjen Grotesk",Figtree,sans-serif;font-size:18px;transition:opacity .2s}
 .bar.top-of-page .me{opacity:0;visibility:hidden}
 @media(max-width:920px){.bar .me{display:none}}@media(max-width:760px){.bar{padding:0}.bar>div{overflow-x:auto;scrollbar-width:none;padding:0 16px;gap:0 22px}.bar>div::-webkit-scrollbar{display:none}.bar .me{display:none}}
@@ -32,7 +32,7 @@ html{scroll-padding-top:52px}
 .pile img:nth-child(2){grid-area:1/1/2/13;justify-self:end;width:46%;margin-bottom:14%}
 .pile img:nth-child(3){grid-area:1/9/2/13;transform:translateY(14px)}
 </style>
-<nav class="bar" aria-label="Projects"><div><a class="me" href="#top">Kelley Sharp</a><a href="#billing">Charts</a><a href="#mixhers">Storefront</a><a href="#sandbox">Sandbox</a><a href="#onboarding">Analytics</a><a href="#performance">Performance</a><a href="#water">Maps</a><a href="#tunelark">Classroom</a><a href="#contact">Contact</a></div></nav>
+<nav class="bar" aria-label="Projects"><div><a class="me" href="#top">Kelley Sharp</a><a href="#charts">Charts</a><a href="#storefront">Storefront</a><a href="#sandbox">Sandbox</a><a href="#analytics">Analytics</a><a href="#performance">Performance</a><a href="#maps">Maps</a><a href="#classroom">Classroom</a><a href="#contact">Contact</a></div></nav>
 <header><div class="in">
 <div class="who"><h1>Kelley Sharp</h1>
 <p>Full-stack engineer with a strong frontend focus. Here are some of the dashboards, storefronts and complex interfaces I’ve built. I take care to build usable, responsive features with design principles in mind, and I let real user data guide me toward measurable impact.</p></div>
@@ -44,7 +44,7 @@ html{scroll-padding-top:52px}
 </div></div>
 
 <main>
-<section class="band" id="billing" style="--b:light-dark(#f3ece5,#26211d)"><div class="in">
+<section class="band" id="charts" style="--b:light-dark(#f3ece5,#26211d)"><div class="in">
 <div class="top"><div><h2>Usage charts</h2><p>Next.js, React, TypeScript, Tailwind, shadcn/ui. Built from rough Figma designs. I designed many of the details as I built.</p></div>
 <dl><div><dt>Problem</dt><dd>The company moved to credit-based pricing, so customers needed to see what they had used and whether they were about to go over.</dd></div>
 <div><dt>What I did</dt><dd>Built the Credits Over Time views: a six-month history and a current-period forecast. Color carries the warning, turning amber near the limit and red past it.</dd></div></dl></div>
@@ -54,7 +54,7 @@ html{scroll-padding-top:52px}
 </div></section>
 
 <style>.phone{aspect-ratio:225/507;overflow-y:auto;border-radius:22px;border:5px solid #ece6ec;background:#ece6ec;box-shadow:0 10px 24px #1b151c33;scrollbar-width:none}.phone::-webkit-scrollbar{display:none}.phone img{border-radius:0}.phone img:first-child{position:sticky;top:0;z-index:1}.mixp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.7fr);grid-template-areas:"p c t" "p c b" "s s s";gap:24px;align-items:start}.mixp>:nth-child(1){grid-area:p}.mixp>:nth-child(2){grid-area:t}.mixp>:nth-child(3){grid-area:b}.mixp>:nth-child(4){grid-area:c}.mixp>:nth-child(5){grid-area:s}.framed{overflow:hidden;border:5px solid #ece6ec;border-radius:22px;background:#ece6ec;box-shadow:0 10px 24px #1b151c33}.framed img{border-radius:0}.mixp p{margin-top:10px}.mixp h3:nth-of-type(n+2){margin-top:24px}.boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,16px);max-width:320px}.boxes .shot{cursor:pointer;color:inherit;font:600 17px Figtree,system-ui,sans-serif;text-align:center;border-radius:8px}.boxes img{border-radius:0;margin-bottom:14px;filter:drop-shadow(0 12px 14px #1b151c59);transition:transform .2s}.boxes .shot:hover img{transform:translateY(-6px)}.boxes .shot span{text-decoration:underline;text-underline-offset:4px}@media(max-width:760px){.mixp{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"t t" "b b" "p c" "s s";gap:24px 16px}.boxes{max-width:300px}}.duo{display:grid;grid-template-columns:minmax(0,3.98fr) minmax(0,1fr) minmax(0,1.7fr);gap:clamp(12px,3vw,36px);align-items:center}.duo figure{align-self:start}.duo p{margin-top:12px}@media(max-width:760px){.duo{grid-template-columns:minmax(0,3.98fr) minmax(0,1fr)}.duo>div{grid-column:1/-1}}.pdp{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center}.pdp p{margin-top:12px}@media(max-width:760px){.pdp{grid-template-columns:minmax(0,1fr)}}</style>
-<section class="band" id="mixhers" style="--b:light-dark(#f98ae5,#6b1f5d);--i:light-dark(#1b151c,#fff)"><div class="in">
+<section class="band" id="storefront" style="--b:light-dark(#f98ae5,#6b1f5d);--i:light-dark(#1b151c,#fff)"><div class="in">
 <div class="top"><div style="grid-column:1/-1;grid-template-columns:minmax(0,1fr) 120px;justify-content:stretch"><h2 style="align-self:end">Ecommerce storefront</h2><p style="margin-top:4px;grid-area:2/1">Shopify. Lead Engineer. Built from rough Figma designs. I designed many of the details along the way.</p><p class="badge" style="white-space:nowrap;grid-area:1/2/3/3;width:120px;min-height:120px;font-size:16px;margin:-14px 0">100%<br>Hand-coded,<br>no AI</p></div>
 <dl><div><dt>Problem</dt><dd>A women’s supplement company had a big rebrand planned and a new product structure – custom bundled subscriptions and starter kits were already in the warehouse, but their existing Shopify system couldn't support selling them.</dd></div></dl>
 <dl><div><dt>What I did</dt><dd>Led the build, turned rough designs into a polished storefront, and coordinated a custom Shopify solution with third-party subscription and cart platforms that did it all and looked great doing it.</dd></div>
@@ -79,7 +79,7 @@ html{scroll-padding-top:52px}
 
 
 <style>.wide img{box-shadow:0 0 0 1px #8883,0 14px 34px #1b151c1f;border-radius:14px}.outcome{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,34px);align-items:center}.outcome img{box-shadow:0 0 0 1px #8883}@media(max-width:760px){.outcome{grid-template-columns:minmax(0,1fr)}.outcome>dl{order:-1}}</style>
-<section class="band" id="onboarding" style="--b:var(--bg)"><div class="in">
+<section class="band" id="analytics" style="--b:var(--bg)"><div class="in">
 <div class="top"><div><h2>Analytics and revenue attribution</h2><p>Next.js, PostHog, Google Tag, Stripe, BigQuery, Segment, Angular</p></div>
 <dl><div><dt>Problem</dt><dd>The team was measuring conversion inaccurately, making it impossible to know which ads were paying off and where users dropped out of the funnel.</dd></div>
 <div><dt>What I did</dt><dd>Built a user analytics system with reliable revenue attribution, giving the team product experiments, trend reports, heatmaps and targeted marketing.</dd></div></dl></div>
@@ -104,7 +104,7 @@ html{scroll-padding-top:52px}
 </div>
 </div></section>
 
-<section class="band" id="water" style="--b:light-dark(#0b50e0,#0a2f82);--i:#fff"><div class="in">
+<section class="band" id="maps" style="--b:light-dark(#0b50e0,#0a2f82);--i:#fff"><div class="in">
 <div class="top"><div><h2>Geospatial dashboard for water use offsets</h2><p>Full Stack Engineer, 2022 to 2023. Next.js, React, TypeScript, Tailwind, GraphQL, PostgreSQL, Mapbox. Built from rough Figma designs. I designed the details as I went.</p><p class="badge" style="white-space:nowrap">100%<br>Hand-coded,<br>no AI</p></div>
 <dl><div><dt>Problem</dt><dd>A water desalination DAO needed a way for partners to request offsets for their water usage, see their operation’s locations on a map and match them to desalination providers in those areas.</dd></div>
 <div><dt>What I did</dt><dd>Delivered an end-to-end greenfield B2B dashboard where clients can manage accounts, locations, and offset water usage.</dd></div></dl></div>
@@ -113,7 +113,7 @@ html{scroll-padding-top:52px}
 <figure><button class="shot"><img src="img/wacomet-signin.webp" alt="Dark Wacomet login page with email, password and Continue with Google"></button><figcaption>Hand-rolled authentication, with Google sign-in.</figcaption></figure></div>
 </div></section>
 
-<section class="band" id="tunelark" style="--b:light-dark(#8abfe6,#12303f)"><div class="in">
+<section class="band" id="classroom" style="--b:light-dark(#8abfe6,#12303f)"><div class="in">
 <div class="top"><div><h2>Teacher dashboard</h2><p>Frontend Engineer Intern, 2019. Built to match the designer’s work, pixel for pixel.</p><p class="badge" style="white-space:nowrap">100%<br>Hand-coded,<br>no AI</p></div>
 <dl><div><dt>Problem</dt><dd>Teachers needed a way to manage content and view progress for students enrolled in music lessons.</dd></div>
 <div><dt>What I did</dt><dd>Built the frontend for the classroom tools: adding students, choosing the curriculum, creating assignments, setting weekly goals and checking progress reports.</dd></div></dl></div>
