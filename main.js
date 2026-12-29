@@ -27,14 +27,25 @@ zoom.addEventListener('click', event => {
     let hit=null;
     for(const a of links){const s=document.getElementById(a.hash.slice(1));if(s&&s.getBoundingClientRect().top<=innerHeight*.4)hit=a}
     if(atEnd)hit=links[links.length-1];
+    if(goal!==undefined)hit=goal; // a clicked link stays active for the whole trip
     if(hit===now)return;
     now?.removeAttribute('aria-current');now=hit;
     if(!hit){row.scrollTo({left:0});return}
     hit.setAttribute('aria-current','true');
     row.scrollTo({left:hit.offsetLeft-(row.clientWidth-hit.offsetWidth)/2,behavior:'smooth'}); // phones: keep it in view
   };
+  let goal,timer;const arrive=ms=>{clearTimeout(timer);timer=setTimeout(()=>{goal=undefined},ms)};
   const queue=()=>{if(!queued){queued=true;requestAnimationFrame(update)}};
   addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);update();
+  // hover underline only while the mouse is really pointing; scrolling hands it back to the section in view
+  bar.addEventListener('click',e=>{
+    const a=e.target.closest('a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    goal=a.matches('.me')?null:a;update();arrive(500);
+  });
+  for(const t of ['wheel','touchmove'])addEventListener(t,()=>{goal=undefined},{passive:true});
+  addEventListener('scroll',()=>{if(goal!==undefined)arrive(150)},{passive:true});
+  bar.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')bar.classList.add('pointing')});
+  addEventListener('scroll',()=>bar.classList.remove('pointing'),{passive:true});
 }
 
 // Videos play, muted, while they are on screen. If a visitor pauses one, it stays paused.
