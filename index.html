@@ -14,21 +14,30 @@
 header{padding:clamp(28px,4vw,56px) max(5vw,16px) 0}
 header .in{gap:28px}
 h1{font-size:clamp(44px,8vw,52px)}
-.who{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px clamp(24px,5vw,72px);align-items:end}
-.who p{font-size:19px}
-nav{display:flex;flex-wrap:wrap;gap:0 22px}nav a{padding:10px 0;font-weight:600}
+.who{display:grid;gap:16px}
+.who p{font-size:clamp(19px,1.6vw,20px);max-width:none;text-wrap:pretty}
+html{scroll-padding-top:52px}
+.bar{position:sticky;top:0;z-index:5;padding:0 max(5vw,16px);background:var(--bg)}
+.bar a[aria-current]::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(var(--w,light-dark(#ffffff80,#fff0)) 0 100%),var(--g,linear-gradient(var(--u),var(--u)))}
+.bar [href="#contact"]{--w:#fff}
+.bar>div{max-width:840px;margin:auto;display:flex;align-items:center;gap:0 clamp(16px,2vw,20px)}
+.bar a{flex:none;padding:14px 0 16px;background:no-repeat 0 35px/100% 3px;font-size:15px;line-height:22px;font-weight:600;text-decoration:none;color:light-dark(#000,#fff)}
+.bar a:is(:hover,:active,:focus-visible,[aria-current]){background-image:var(--g,linear-gradient(var(--u),var(--u)))}
+.bar [href="#billing"]{--u:#dcc4ab}.bar [href="#mixhers"]{--u:#f98ae5}.bar [href="#sandbox"]{--u:#5a9374}.bar [href="#onboarding"]{--g:linear-gradient(90deg,#1d7698,#52bd8f 25%,#ffe39a 50%,#ffb800 75%,#ff5432)}.bar [href="#performance"]{--u:#93d8b5}.bar [href="#water"]{--u:light-dark(#0b50e0,#5b8cff)}.bar [href="#tunelark"]{--u:#8abfe6}.bar [href="#contact"]{--u:light-dark(#1b151c,#fff)}.bar .me{--u:transparent}
+.bar .me{margin-right:auto;font-family:"Familjen Grotesk",Figtree,sans-serif;font-size:18px;transition:opacity .2s}
+.bar.top-of-page .me{opacity:0;visibility:hidden}
+@media(max-width:920px){.bar .me{display:none}}@media(max-width:760px){.bar{padding:0}.bar>div{overflow-x:auto;scrollbar-width:none;padding:0 16px;gap:0 22px}.bar>div::-webkit-scrollbar{display:none}.bar .me{display:none}}
 .stage{position:relative;margin-top:28px;padding:0 max(5vw,16px) clamp(28px,4vw,56px);background:linear-gradient(transparent 34%,light-dark(#f56fdd,#7d2a6e) 34%)}
 .pile{max-width:840px;margin:auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end}
 .pile img{box-shadow:0 14px 34px #1b151c40;border-radius:12px}
 .pile img:nth-child(1){grid-area:1/1/2/8}
 .pile img:nth-child(2){grid-area:1/1/2/13;justify-self:end;width:46%;margin-bottom:14%}
 .pile img:nth-child(3){grid-area:1/9/2/13;transform:translateY(14px)}
-@media(max-width:760px){.who{grid-template-columns:minmax(0,1fr)}}
 </style>
+<nav class="bar" aria-label="Projects"><div><a class="me" href="#top">Kelley Sharp</a><a href="#billing">Charts</a><a href="#mixhers">Storefront</a><a href="#sandbox">Sandbox</a><a href="#onboarding">Analytics</a><a href="#performance">Performance</a><a href="#water">Maps</a><a href="#tunelark">Classroom</a><a href="#contact">Contact</a></div></nav>
 <header><div class="in">
 <div class="who"><h1>Kelley Sharp</h1>
 <p>Full-stack engineer with a strong frontend focus. Here are some of the dashboards, storefronts and complex interfaces I’ve built. I take care to build usable, responsive features with design principles in mind, and I let real user data guide me toward measurable impact.</p></div>
-<nav aria-label="Projects"><a href="#billing">Charts</a><a href="#mixhers">Ecommerce</a><a href="#sandbox">Sandbox</a><a href="#onboarding">Analytics</a><a href="#performance">Performance</a><a href="#water">Geospatial</a><a href="#tunelark">Online Classroom</a><a href="#contact">Contact</a></nav>
 </div></header>
 <div class="stage"><div class="pile">
 <img src="img/mix-hero.webp" alt="Mixhers storefront hero">

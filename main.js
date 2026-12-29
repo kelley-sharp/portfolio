@@ -16,6 +16,27 @@ zoom.addEventListener('click', event => {
   if (event.target !== big) zoom.close();
 });
 
+// ---------- top bar: highlight the section in view, show the name once the big one is gone ----------
+{
+  const bar=page.querySelector('.bar'),row=bar.firstElementChild,h1=page.querySelector('h1');
+  let now=null,queued=false;
+  const update=()=>{
+    queued=false;
+    bar.classList.toggle('top-of-page',h1.getBoundingClientRect().bottom>bar.offsetHeight);
+    const links=[...bar.querySelectorAll('a:not(.me)')],atEnd=innerHeight+scrollY>=document.documentElement.scrollHeight-4;
+    let hit=null;
+    for(const a of links){const s=document.getElementById(a.hash.slice(1));if(s&&s.getBoundingClientRect().top<=innerHeight*.4)hit=a}
+    if(atEnd)hit=links[links.length-1];
+    if(hit===now)return;
+    now?.removeAttribute('aria-current');now=hit;
+    if(!hit){row.scrollTo({left:0});return}
+    hit.setAttribute('aria-current','true');
+    row.scrollTo({left:hit.offsetLeft-(row.clientWidth-hit.offsetWidth)/2,behavior:'smooth'}); // phones: keep it in view
+  };
+  const queue=()=>{if(!queued){queued=true;requestAnimationFrame(update)}};
+  addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);update();
+}
+
 // Videos play, muted, while they are on screen. If a visitor pauses one, it stays paused.
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const state = new Map(); // video -> 'on', 'off' or 'held'
